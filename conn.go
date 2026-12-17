@@ -483,8 +483,6 @@ func (c *conn) translatePacket(pk packet.Packet, serverSent bool) packet.Packet 
 			pk.EntityLinks[i] = c.translateLink(pk.EntityLinks[i], serverSent)
 		}
 		pk.AbilityData.EntityUniqueID = c.translateUniqueID(pk.AbilityData.EntityUniqueID, serverSent)
-	case *packet.AddVolumeEntity:
-		pk.EntityRuntimeID = uint32(c.translateRuntimeID(uint64(pk.EntityRuntimeID), serverSent))
 	case *packet.AdventureSettings:
 		pk.PlayerUniqueID = c.translateUniqueID(pk.PlayerUniqueID, serverSent)
 	case *packet.AgentAnimation:
@@ -589,8 +587,6 @@ func (c *conn) translatePacket(pk packet.Packet, serverSent bool) packet.Packet 
 		}
 	case *packet.RemoveActor:
 		pk.EntityUniqueID = c.translateUniqueID(pk.EntityUniqueID, serverSent)
-	case *packet.RemoveVolumeEntity:
-		pk.EntityRuntimeID = uint32(c.translateRuntimeID(uint64(pk.EntityRuntimeID), serverSent))
 	case *packet.Respawn:
 		pk.EntityRuntimeID = c.translateRuntimeID(pk.EntityRuntimeID, serverSent)
 	case *packet.SetActorData:
